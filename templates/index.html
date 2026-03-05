@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Converter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='/styles.css') }}">
+</head>
+<body>
+    <div class="form-box">
+        <div class="navbar">
+            <h1>Unit Converter</h1>
+            <nav>
+
+                <a href="/?app=length" class="{% if app_type == 'length' %}active{% endif %}">Length</a>
+
+                <a href="/?app=weight" class="{% if app_type == 'weight' %}active{% endif %}">Weight</a>
+
+                <a href="/?app=temperature" class="{% if app_type == 'temperature' %}active{% endif %}">Temperature</a>
+
+            </nav>
+
+        {% if result %}
+            <div class="result-page">
+                <h2>Result of your calculation</h2>
+                <p>{{ request.form.get('from_value') }} {{ request.form.get('from_unit') }} = {{ result | round(2) }} {{ request.form.get('to_unit')  or ""}}</p>
+                <a href="/?app={{ app_type }}" class="reset-btn">Reset</a>
+            </div>
+       
+        {% else %}
+
+            <form method="post">
+                <label>Enter the length to convert</label>
+                <input type="float" name="from_value" required>
+
+                <label>Unit to convert from</label>
+                <select name="from_unit">
+                {% for key, values in units.items() %}
+                    <option value="{{ key }}" selected>{{ key }}</option>
+                {% endfor %}
+                </select>
+
+
+                <label>Unit to convert to</label>
+                <select name="to_unit">
+                {% for key, values in units.items() %}
+                    <option value="{{ key }}" selected>{{ key }}</option>
+                {% endfor %}
+                </select>
+
+
+                <button type="submit">Convert</button>
+            </form>
+        {% endif %}
+    </div>
+</body>
+</html>
