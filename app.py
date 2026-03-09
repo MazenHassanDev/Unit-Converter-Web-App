@@ -2,6 +2,8 @@ from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
+app.secret_key = 'b183a6b8e238334d0497bc1e275c0749db84af0e4667ef864af6d4890b8c63a7'
+
 
 LENGTH_UNITS = {
     'mm': 0.001,
